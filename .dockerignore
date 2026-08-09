@@ -1,3 +1,8 @@
 **
-!release-packages
-!ci
+!release-packages/
+!release-packages/**
+!release/
+!release/**
+!ci/
+!ci/jcode-image/
+!ci/jcode-image/**

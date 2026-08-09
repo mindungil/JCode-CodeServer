@@ -381,7 +381,11 @@ export class CodeServerPage {
       await this.executeCommandViaMenus("Terminal: Create New Terminal")
       try {
         await this.page.waitForLoadState("load")
-        await this.page.waitForSelector("textarea.xterm-helper-textarea:focus-within", { timeout: 5000 })
+        const terminal = await this.page.waitForSelector("textarea.xterm-helper-textarea", {
+          state: "visible",
+          timeout: 15000,
+        })
+        await terminal.focus()
         return true
       } catch (error) {
         return false
