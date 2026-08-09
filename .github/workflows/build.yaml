@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - main
+      - develop
   pull_request:
     branches:
       - main
+      - develop
 
 # Cancel in-progress runs for pull requests when developers push
 # additional changes, and serialize builds in branches.
