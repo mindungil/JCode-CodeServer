@@ -77,7 +77,8 @@ jobs:
           registry: ${{ env.HARBOR_REGISTRY }}
           username: ${{ secrets.HARBOR_USERNAME }}
           password: ${{ secrets.HARBOR_PASSWORD }}
-      - uses: docker/build-push-action@v6
+      - id: base-image
+        uses: docker/build-push-action@v6
         with:
           context: .
           file: ci/jcode-image/Dockerfile
@@ -85,3 +86,6 @@ jobs:
           tags: ${{ env.HARBOR_REGISTRY }}/${{ env.HARBOR_PROJECT }}/${{ env.IMAGE_NAME }}:${{ github.sha }}
           provenance: true
           sbom: true
+      - name: Record immutable image digest
+        if: github.event_name == 'push'
+        run: echo '${{ steps.base-image.outputs.digest }}' >> "$GITHUB_STEP_SUMMARY"
